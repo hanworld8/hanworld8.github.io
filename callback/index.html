@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>테슬라 로그인 확인</title>
+<style>body{font:18px/1.6 system-ui,sans-serif;max-width:34rem;margin:3rem auto;padding:0 1rem}button{font:inherit;padding:.6rem 1.2rem}</style></head>
+<body><h1>테슬라 로그인 확인</h1><p id="m"></p><button id="b" hidden>주소 복사</button>
+<script>
+const p=new URLSearchParams(location.search),m=document.getElementById('m'),b=document.getElementById('b');
+if(p.has('code')){m.textContent='로그인이 확인됐습니다. 아래 버튼으로 주소를 복사해 맥의 터미널 창에 붙여 넣어 주세요. 다른 곳에는 올리지 마세요.';b.hidden=false;
+b.onclick=()=>navigator.clipboard.writeText(location.href).then(()=>b.textContent='복사됐습니다');}
+else m.textContent=p.has('error')?'로그인이 완료되지 않았습니다: '+p.get('error'):'테슬라 로그인 후에 열리는 페이지입니다.';
+</script></body></html>
